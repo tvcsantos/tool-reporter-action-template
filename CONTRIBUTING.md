@@ -107,10 +107,10 @@ contributions, so
 [read up on how to fork a GitHub project and file a PR](https://guides.github.com/activities/forking)
 if you've never done it before.
 
-Commit messages follow the standard [conventional commits][conventional-commits]
-and our [Changelog](CHANGELOG.md) uses [Keep a changelog
-format][keep-a-changelog]. For branching and release strategy we follow
-[Gitflow][gitflow] workflow as closely as possible.
+Commit messages follow the standard [conventional
+commits][conventional-commits]. The release workflow uses them to choose the
+next version and update the [Changelog](CHANGELOG.md), so you don't need to edit
+either one.
 
 In order to setup the project locally please follow our [Readme](README.md) and
 you should be ready to go!
@@ -135,7 +135,6 @@ To contribute documentation:
   of the documentation.
 - Re-read what you wrote, and run a spell checker on it to make sure you didn't
   miss anything.
-- Update the [Changelog](CHANGELOG.md) with the required changes.
 - Write clear, concise commit message(s) using [conventional commits
   format][conventional-commits]. Documentation commits should use
   `docs(<component>): <message>`.
@@ -154,8 +153,8 @@ Once you've filed the PR:
   We still really appreciate you taking the time to do it, and we don't take
   that lightly. 💚
 - If your PR gets accepted, it will be marked as such, and merged into the
-  `develop` branch soon after. Your contribution will be distributed to the
-  masses next time the maintainers tag a release.
+  `main` branch soon after. Your contribution will be distributed to the masses
+  with the next release.
 
 ### Code
 
@@ -177,7 +176,6 @@ To contribute code:
   guidelines.
 - Include any [additional documentation](#documentation) the changes might need.
 - Write tests that verify that your contribution works as expected.
-- Update the [Changelog](CHANGELOG.md) with the required changes.
 - Write clear, concise commit message(s) using
   [conventional commits format](https://www.conventionalcommits.org/).
 - Open a [pull request][pull-requests] with your changes.
@@ -198,8 +196,8 @@ Once you've filed the PR:
   We still really appreciate you taking the time to do it, and we don't take
   that lightly. 💚
 - If your PR gets accepted, it will be marked as such, and merged into the
-  `develop` branch soon after. Your contribution will be distributed to the
-  masses next time the maintainers tag a release.
+  `main` branch soon after. Your contribution will be distributed to the masses
+  with the next release.
 
 ## Provide Support on Issues
 
@@ -328,9 +326,6 @@ This guide was adapted from
 `CONTRIBUTING.md`.
 
 [conventional-commits]: https://www.conventionalcommits.org/
-[keep-a-changelog]: https://keepachangelog.com/
-[gitflow]:
-  https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow
 [issue-tracker]:
   https://github.com/tvcsantos/tool-reporter-action-template/issues
 [pull-requests]:

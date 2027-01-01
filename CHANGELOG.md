@@ -6,18 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-### Added
-
-- Add unit tests
-
-### Changed
-
-- Update to Node 24
-- Update to latest `actions/typescript-action` (ESM, Rollup and ESLint flat
-  configuration)
-- Bump `@actions/core` to 3.x and `@actions/github` to 9.x
+<!-- Next Version Placeholder -->
 
 ## [3.1.0] - 2024-03-02
 
@@ -113,8 +102,6 @@ and this project adheres to
 
 - Implement `tool-reporter-action-template` GitHub Action
 
-[unreleased]:
-  https://github.com/tvcsantos/tool-reporter-action-template/compare/v3.1.0...HEAD
 [3.1.0]:
   https://github.com/tvcsantos/tool-reporter-action-template/compare/v3.0.0...v3.1.0
 [3.0.0]:

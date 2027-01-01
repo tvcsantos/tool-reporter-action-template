@@ -95,10 +95,10 @@ npm run bundle
 
 ### Versioning
 
-GitHub Actions are versioned using branch and tag names. Please ensure the
-version in the project's `package.json` is updated to reflect the changes made
-in the codebase. The version should follow
-[Semantic Versioning](https://semver.org/) principles.
+Releases are automated with [Versu](https://versuhq.github.io). Do not edit the
+version in `package.json` or the `CHANGELOG.md` file by hand: the release
+workflow updates both from the commit messages, which must follow
+[Conventional Commits](https://www.conventionalcommits.org/).
 
 ## Pull Request Guidelines
 

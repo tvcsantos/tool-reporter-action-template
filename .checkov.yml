@@ -5,3 +5,6 @@ quiet: true
 skip-path:
   - coverage
   - node_modules
+skip-check:
+  # The release workflow takes a dry-run input
+  - CKV_GHA_7

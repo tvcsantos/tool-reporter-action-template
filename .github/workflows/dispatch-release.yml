@@ -1,0 +1,99 @@
+name: Release (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Preview the release without writing or pushing
+        type: boolean
+        default: false
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write # Push the release commit and tag, create the GitHub release
+  actions: write # Dispatch the floating-tag workflow
+
+jobs:
+  release:
+    name: Create versioned release
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Full history for commit analysis
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      - name: Install Node.js adapter
+        run: npm install --global '@versu/plugin-node@^4.0.1'
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # Writes the version, changelog and release notes, with no git operations.
+      # Finalize reuses the tag naming set here.
+      - name: Prepare release
+        id: prepare
+        uses: versuhq/versu@v6
+        with:
+          mode: prepare
+          dry-run: ${{ inputs.dry-run == true }}
+          strip-module-prefix: true
+          tag-version-prefix: v
+
+      # A failure here leaves nothing committed, pushed or tagged. dist/ is
+      # committed, so a rebuilt bundle becomes part of the release commit, and
+      # bundling also formats the generated changelog.
+      - name: Build and test the release
+        if: steps.prepare.outputs.bumped == 'true' && inputs.dry-run != true
+        run: |
+          npm ci
+          npm run bundle
+          npm run lint
+          npm run ci-test
+
+      - name: Finalize release
+        id: versu
+        if: steps.prepare.outputs.bumped == 'true' && inputs.dry-run != true
+        uses: versuhq/versu@v6
+        with:
+          mode: finalize
+          create-releases: true
+
+      # Tags pushed with the default GITHUB_TOKEN start no workflows, but
+      # dispatches do. Runs even when creating the GitHub release failed,
+      # because the tag is already pushed by then.
+      - name: Update floating tags
+        if: ${{ !cancelled() && steps.versu.outputs.created-tags != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAGS: ${{ steps.versu.outputs.created-tags }}
+        run: |
+          for tag in $(echo "$TAGS" | jq -r '.[].tag'); do
+            gh workflow run ci-update-floating-tags.yml --ref "$tag"
+          done
+
+      - name: Summary
+        if: always() && steps.prepare.outputs.bumped == 'true'
+        env:
+          CHANGED: ${{ steps.prepare.outputs.changed-modules }}
+          DRY_RUN: ${{ inputs.dry-run == true }}
+          OUTCOME: ${{ steps.versu.outcome }}
+        run: |
+          if [ "$DRY_RUN" = true ]; then title="Would release"
+          elif [ "$OUTCOME" = success ]; then title="Released"
+          else title="Release failed"; fi
+          echo "### $title" >> "$GITHUB_STEP_SUMMARY"
+          echo "$CHANGED" | jq -r '.[] | "- \(.name): \(.from) → \(.to)"' >> "$GITHUB_STEP_SUMMARY"

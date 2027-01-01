@@ -8,10 +8,6 @@ MD004:
 MD013:
   tables: false
 
-# Allow repeated headings in different sections (e.g. CHANGELOG.md)
-MD024:
-  siblings_only: true
-
 # Ordered list item prefix
 MD029:
   style: one
