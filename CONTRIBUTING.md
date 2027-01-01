@@ -34,7 +34,7 @@ The Project Team looks forward to your contributions. 🙌🏾✨
 If you have a question about this project, how to use it, or just need
 clarification about something:
 
-- Open an Issue [here][issue-tracker].
+- Open an issue in the [issue tracker][issue-tracker].
 - Provide as much context as you can about what you're running into.
 - Provide project and platform versions, depending on what seems relevant. If
   not, please be ready to provide that information if maintainers ask for it.
@@ -52,7 +52,7 @@ Once it's filed:
 
 If you run into an error or bug with the project:
 
-- Open an Issue [here][issue-tracker].
+- Open an issue in the [issue tracker][issue-tracker].
 - Include _reproduction steps_ that someone else can follow to recreate the bug
   or error on their own.
 - Provide project and platform versions, depending on what seems relevant. If
@@ -79,7 +79,7 @@ Once it's filed:
 
 If the project doesn't do something you need or want it to do:
 
-- Open an Issue [here][issue-tracker].
+- Open an issue in the [issue tracker][issue-tracker].
 - Provide as much context as you can about what you're running into.
 - Please try and be clear about why existing features and alternatives would not
   work for you.
@@ -133,13 +133,13 @@ To contribute documentation:
 - Edit or add any relevant documentation following the development guidelines.
 - Make sure your changes are formatted correctly and consistently with the rest
   of the documentation.
-- Re-read what you wrote, and run a spellchecker on it to make sure you didn't
+- Re-read what you wrote, and run a spell checker on it to make sure you didn't
   miss anything.
 - Update the [Changelog](CHANGELOG.md) with the required changes.
 - Write clear, concise commit message(s) using [conventional commits
   format][conventional-commits]. Documentation commits should use
   `docs(<component>): <message>`.
-- Open a pull request with your changes [here][pull-requests].
+- Open a [pull request][pull-requests] with your changes.
 - If your PR is connected to an open issue, add a line in your PR's description
   that says `Fixes: #123`, where `#123` is the number of the issue you're
   fixing.
@@ -150,7 +150,7 @@ Once you've filed the PR:
 - If the maintainer asks for any changes, edit your changes, push, and ask for
   another review.
 - If the maintainer decides to pass on your PR, they will thank you for the
-  contribution and explain why they won't be accepting the changes. That's ok!
+  contribution and explain why they won't be accepting the changes. That's OK!
   We still really appreciate you taking the time to do it, and we don't take
   that lightly. 💚
 - If your PR gets accepted, it will be marked as such, and merged into the
@@ -180,7 +180,7 @@ To contribute code:
 - Update the [Changelog](CHANGELOG.md) with the required changes.
 - Write clear, concise commit message(s) using
   [conventional commits format](https://www.conventionalcommits.org/).
-- Open a pull request with your changes [here][pull-requests].
+- Open a [pull request][pull-requests] with your changes.
 - If your PR is connected to an open issue, add a line in your PR's description
   that says `Fixes: #123`, where `#123` is the number of the issue you're
   fixing.
@@ -194,7 +194,7 @@ Once you've filed the PR:
   another review. Additional tags (such as `needs-tests`) will be added
   depending on the review.
 - If the maintainer decides to pass on your PR, they will thank you for the
-  contribution and explain why they won't be accepting the changes. That's ok!
+  contribution and explain why they won't be accepting the changes. That's OK!
   We still really appreciate you taking the time to do it, and we don't take
   that lightly. 💚
 - If your PR gets accepted, it will be marked as such, and merged into the
@@ -312,7 +312,7 @@ Some notes:
   tests must also pass and follow established conventions. Test coverage should
   not drop, unless the specific case is considered reasonable by maintainers.
 - Please make sure you're familiar with the code or documentation being updated,
-  unless it's a minor change (spellchecking, minor formatting, etc). You may
+  unless it's a minor change (spell checking, minor formatting, etc). You may
   @mention another project member who you think is better suited for the review,
   but still provide a non-approving review of your own.
 - Be extra kind: people who submit code/doc contributions are putting themselves

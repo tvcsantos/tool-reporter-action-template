@@ -111,7 +111,7 @@ and this project adheres to
 
 ### Added
 
-- Implement `tool-reporter-action-template` GitHub action
+- Implement `tool-reporter-action-template` GitHub Action
 
 [unreleased]:
   https://github.com/tvcsantos/tool-reporter-action-template/compare/v3.1.0...HEAD

@@ -1,7 +1,3 @@
-[kubeconform]: https://github.com/yannh/kubeconform
-[test-badge]:
-  https://github.com/tvcsantos/tool-reporter-action-template/actions/workflows/test.yml/badge.svg
-
 # Tool Reporter GitHub Action template
 
 ![test workflow][test-badge]
@@ -127,3 +123,7 @@ This project is released under the [MIT License](LICENSE).
 ## Contributions
 
 Contributions are welcome! See [Contributor's Guide](CONTRIBUTING.md).
+
+[kubeconform]: https://github.com/yannh/kubeconform
+[test-badge]:
+  https://github.com/tvcsantos/tool-reporter-action-template/actions/workflows/test.yml/badge.svg
