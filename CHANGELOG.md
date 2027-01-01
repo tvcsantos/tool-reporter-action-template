@@ -8,6 +8,13 @@ and this project adheres to
 
 <!-- Next Version Placeholder -->
 
+## [4.0.1](https://github.com/tvcsantos/tool-reporter-action-template/compare/v4.0.0...v4.0.1) - 2027-01-01
+
+### 🤖 Build
+
+- Update to use node 24.24.0
+  ([ed75c00](https://github.com/tvcsantos/tool-reporter-action-template/commit/ed75c008904947502714da1bb97515d4a8e60ea0))
+
 ## [4.0.0](https://github.com/tvcsantos/tool-reporter-action-template/compare/v3.1.0...v4.0.0) - 2027-01-01
 
 ### 🐛 Bug Fixes
