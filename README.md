@@ -1,4 +1,7 @@
 <!-- markdownlint-disable MD013 MD033 MD041 -->
+
+![Tool Reporter Action Template banner: a crowded terminal log turns into a tidy report](docs/images/banner.svg)
+
 <p align="center">
   <a href="https://github.com/tvcsantos/tool-reporter-action-template/actions/workflows/ci.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/tvcsantos/tool-reporter-action-template/ci.yml?branch=main&amp;label=build"></a>
   <a href="https://github.com/tvcsantos/tool-reporter-action-template/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/tvcsantos/tool-reporter-action-template"></a>
