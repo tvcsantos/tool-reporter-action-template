@@ -34826,7 +34826,7 @@ class GitHubPRCommenter {
 }
 
 // TODO change to your application name (e.g. kubeconform-reporter)
-const APPLICATION_NAME = 'kubeconfrom-reporter';
+const APPLICATION_NAME = 'kubeconform-reporter';
 // TODO change to your check name (e.g. Kubeconform Check)
 const CHECK_NAME = 'Kubeconform Check';
 

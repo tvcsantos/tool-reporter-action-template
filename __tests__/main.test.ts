@@ -20,7 +20,7 @@ const { run } = await import('../src/main.js')
 const ERROR_FILE = './__fixtures__/kubeconform-result-error.json'
 const OK_FILE = './__fixtures__/kubeconform-result-ok.json'
 const PREFACE =
-  '<!-- Comment automatically managed by kubeconfrom-reporter, do not remove this line -->'
+  '<!-- Comment automatically managed by kubeconform-reporter, do not remove this line -->'
 
 function setInputs(
   file: string,
