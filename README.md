@@ -1,129 +1,150 @@
-# Tool Reporter GitHub Action template
+<!-- markdownlint-disable MD013 MD033 MD041 -->
+<p align="center">
+  <a href="https://github.com/tvcsantos/tool-reporter-action-template/actions/workflows/ci.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/tvcsantos/tool-reporter-action-template/ci.yml?branch=main&amp;label=build"></a>
+  <a href="https://github.com/tvcsantos/tool-reporter-action-template/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/tvcsantos/tool-reporter-action-template"></a>
+  <a href="./LICENSE"><img alt="MIT license" src="https://img.shields.io/github/license/tvcsantos/tool-reporter-action-template"></a>
+</p>
+<!-- markdownlint-enable MD013 MD033 MD041 -->
 
-![test workflow][test-badge]
+# Tool Reporter Action Template
 
-## Overview
+Tool Reporter Action Template is a starting point for building a GitHub Action
+that turns a tool's results into a readable report on your pull requests.
 
-This action template repository aims to provide support for generic reporting
-tools results in your builds.
+![A pull request comment titled "Invalid Kubernetes manifests found!" with a table showing the name, kind, version and error message of one problem](docs/images/pr_comment_error_example.png)
 
-Several output modes are supported depending on the user input and if the action
-is run on a pull request:
+## Motivation
 
-- `pr-comment` - report will be added as a comment on PR.
-- `check` - report will be added in a GitHub check.
-- `summary` - report will be added as a summary.
+A red cross appears on your pull request. You open the run, pick the failed job,
+expand the right step and scroll through hundreds of lines of output. Somewhere
+in there is the one sentence you need.
 
-In this example we have implemented it for [`Kubeconform`][kubeconform], a FAST
-Kubernetes manifests validator, with support for Custom Resources!
+Everyone who works on the project takes the same trip. It happens when a linter
+dislikes a file, when a security scan finds a risky dependency and when a
+configuration check catches a typo before it reaches production. The tool did
+its job, but its answer is buried where few people will look. Building something
+better means learning how GitHub handles comments, checks and summaries before
+you write a single line about your own tool.
 
-### Examples
+This template takes care of that part. You describe what your tool found and how
+it should read, and the report shows up where your team is already looking. It
+comes with a complete working example for
+[Kubeconform](https://github.com/yannh/kubeconform), which checks Kubernetes
+configuration files, so you can change something that works instead of starting
+from a blank page.
 
-Below we illustrate examples of expected outputs depending on the report mode.
+## Key features
 
-#### Mode `pr-comment`
+- **Put the answer in front of your team.** A reviewer opens the pull request
+  and sees a table of what's wrong and where, without opening the log.
+- **Choose where each report appears.** Post a comment for reviewers, add a pass
+  or fail check beside your other checks, or write a summary on the workflow
+  run. You can use several at once.
+- **Keep the conversation tidy.** Push three fixes in a row and the newest
+  comment replaces the previous one, so nobody acts on old results.
+- **Decide when a problem should stop the work.** Start by only showing problems
+  while your team clears a backlog, then let the same report fail the run once
+  you're ready.
+- **Make it fit your tool.** Show a severity column for a security scanner or a
+  rule name for a linter, with your own wording for good and bad news.
 
-> ℹ️ By default when the action runs with `pr-comment` mode in a non
-> pull-request context this mode will be ignored and if no additional mode was
-> provided we will produce a report using `check` mode .
+See it at work in the reporters for
+[Kubeconform](https://github.com/tvcsantos/kubeconform-reporter-action) and
+[KubeLinter](https://github.com/tvcsantos/kube-linter-reporter-action), both
+built from this template.
 
-When running in `pr-comment` mode in case of no errors found you will get a
-comment in you pull request that should look as follows
+## Quick start
 
-![pr-comment-ok](docs/images/pr_comment_ok_example.png)
+Create your own reporter, give its report a new title and preview the result on
+your computer. You'll need a GitHub account, Git and
+[Node.js](https://nodejs.org/) 24 or later. The commands work in a macOS or
+Linux terminal, or in WSL on Windows.
 
-If errors are found then a nice table will appear in a form of pull request
-comment highlighting all the important details for the report as in the example
-below
+1. On the
+   [template page](https://github.com/tvcsantos/tool-reporter-action-template),
+   select **Use this template > Create a new repository**. Give it a name, such
+   as `my-tool-reporter`, and create it.
+1. Download your new repository and install what it needs. Replace `OWNER` and
+   `REPO` with your account and repository names.
 
-![pr-comment-error](docs/images/pr_comment_error_example.png)
+   ```sh
+   git clone https://github.com/OWNER/REPO.git
+   cd REPO
+   npm ci
+   cp .env.example .env
+   ```
 
-#### Mode `check`
+   The `.env` file holds settings for local previews. It already points to a
+   sample results file, and Git ignores it.
 
-When running in `check` mode a GitHub check will be created to add the report.
-In case of no errors found your check will succeed, and you will get something
-as follows
+1. Open `src/report/kubeconform-report-generator.ts` and change the title in
+   `FAIL_COMMENT`.
 
-![check-ok](docs/images/check_ok_example.png)
+   ```ts
+   const FAIL_COMMENT = '# :x: My tool - Problems found!'
+   ```
 
-If errors are found, the GitHub check will fail, and you will obtain the
-following
+1. Create an empty file for the preview and run the action.
 
-![check-error](docs/images/check_error_example.png)
+   ```sh
+   touch report.md
+   GITHUB_STEP_SUMMARY=report.md npm run local-action
+   ```
 
-#### Mode `summary`
+1. Open `report.md`. You should see your new title above a table with one
+   problem, `my-replication-controller`. Each run adds to the end of the file,
+   so delete it when you're done and leave it out of your commits.
 
-When running in `summary` mode a summary will be created with the following if
-no errors are found
+You now have a reporter you can change and preview. Where to go next:
 
-![summary-ok](docs/images/summary_ok_example.png)
+- [Adapt it to your own tool](./docs/customizing.md), then use it in a workflow
+- [Choose where reports appear](./docs/usage.md#report-modes) and see an example
+  of each
+- [Look up every setting](./docs/usage.md#inputs)
+- [Fix missing comments or checks](./docs/usage.md#troubleshooting)
 
-And in case of errors with the following
+## Development
 
-![summary-error](docs/images/summary_error_example.png)
+These steps are for working on the template itself. You'll need Git and Node.js
+24 or later.
 
-## Changelog
+### Set up the project
 
-All notable changes to this project are documented in
-[`CHANGELOG.md`](CHANGELOG.md).
-
-## Usage example
-
-> ℹ️ Note that the following example is an illustration for the particular
-> implementation in the example of `Kubeconform`, so please adapt it to your
-> case.
-
-```yaml
-on:
-  push:
-    branches:
-      - main
-
-jobs:
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Do Kubeconform report
-        uses: tvcsantos/kubeconform-reporter-action@v3
-        with:
-          file: /path/to/kubeconform/results/file.json
+```sh
+git clone https://github.com/tvcsantos/tool-reporter-action-template.git
+cd tool-reporter-action-template
+npm ci
 ```
 
-### Inputs
+### Test and build
 
-> ℹ️ Note that the following inputs are an illustration for the particular
-> implementation in the example of `Kubeconform`, so please adapt them to your
-> case.
+```sh
+npm run format:check
+npm run lint
+npm run ci-test
+npm run bundle
+```
 
-<!-- markdownlint-disable MD033 -->
+The tests end with a coverage table and a line saying that all test suites
+passed. The last command formats the project and rebuilds `dist/`, the code
+GitHub runs. Commit `dist/` whenever it changes, because CI compares it with the
+source.
 
-| Input                   | Type         | Required | Default Value                                                                                 | Description                                                                                                                                         |
-| ----------------------- | ------------ | -------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `file`                  | String       | Yes      | -                                                                                             | Path to `Kubeconform` `JSON` results file.                                                                                                          |
-| `show-filename`         | Boolean      | No       | `true`                                                                                        | Show references to filenames that have errors in the report.                                                                                        |
-| `modes`                 | List\<Enum\> | No       | <ul><li>`pr-comment, check` - on a PR context</li><li>`check` - on a non PR context</li></ul> | Report output mode. <ul><li>`pr-comment`</li><li>`check`</li><li>`summary`</li></ul>Multiple output modes can be provided using a multi-line input. |
-| `token`                 | Token        | No       | `${{ github.token }}`                                                                         | Your GitHub token.                                                                                                                                  |
-| `fail-on-error`         | Boolean      | No       | `false`                                                                                       | Fail the action if errors are found on the report.                                                                                                  |
-| `comment-pr-on-success` | Boolean      | No       | `true`                                                                                        | Comment on PR even if there are no findings.                                                                                                        |
+### Run locally
 
-<!-- markdownlint-enable MD033 -->
+Follow steps 2 and 4 of the [quick start](#quick-start) to run the action
+against the sample results. To try other settings, edit your `.env` file.
 
-### Outputs
+See the [customization guide](./docs/customizing.md) for how the source is
+organized and the [maintainer guide](./docs/maintaining.md#publish-a-release)
+for releases. Past changes are listed in the [changelog](./CHANGELOG.md).
 
-> ℹ️ In the example of `Kubeconform` we don't produce output values, so don't
-> forget to add yours here if required.
+## Contributing
 
-No outputs available.
+Thanks for helping improve Tool Reporter Action Template! Before you get
+started, take a look at our [contributing guide](./CONTRIBUTING.md) and
+[Code of Conduct](./CODE_OF_CONDUCT.md).
 
 ## License
 
-This project is released under the [MIT License](LICENSE).
-
-## Contributions
-
-Contributions are welcome! See [Contributor's Guide](CONTRIBUTING.md).
-
-[kubeconform]: https://github.com/yannh/kubeconform
-[test-badge]:
-  https://github.com/tvcsantos/tool-reporter-action-template/actions/workflows/test.yml/badge.svg
+Tool Reporter Action Template is available under the [MIT License](./LICENSE).
