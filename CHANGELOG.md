@@ -8,6 +8,45 @@ and this project adheres to
 
 <!-- Next Version Placeholder -->
 
+## [4.0.0](https://github.com/tvcsantos/tool-reporter-action-template/compare/v3.1.0...v4.0.0) - 2027-01-01
+
+### 🐛 Bug Fixes
+
+- Correct typo in application name
+  ([1b9f1b8](https://github.com/tvcsantos/tool-reporter-action-template/commit/1b9f1b8304a29b1d7e157b8b034dc0faa83d22ef))
+
+### 📝 Documentation
+
+- Add readme banner
+  ([2f60dcc](https://github.com/tvcsantos/tool-reporter-action-template/commit/2f60dcc569ba8613817b8fa10c5a2efc3363aca9))
+- Fix lint errors reported by super-linter
+  ([3e296b1](https://github.com/tvcsantos/tool-reporter-action-template/commit/3e296b19b65a30b15906a16c767a082d5973b827))
+- Rewrite readme and add usage, customization and maintainer guides
+  ([75c5519](https://github.com/tvcsantos/tool-reporter-action-template/commit/75c55197d774c26120851be15c24bf40b07d2cf9))
+
+### 🤖 Build
+
+- Update to node 24 and sync with typescript-action
+  ([52979d4](https://github.com/tvcsantos/tool-reporter-action-template/commit/52979d44c990fce570cbcd0c9f9f55a33d3d456b))
+- Update dependencies for node 24 compatibility
+  ([477bff0](https://github.com/tvcsantos/tool-reporter-action-template/commit/477bff09769d34f82d69562f972a75d49510bf92))
+  (deps)
+
+### 🔁 CI
+
+- Release with versu
+  ([c78c3e1](https://github.com/tvcsantos/tool-reporter-action-template/commit/c78c3e18c5949f7177dc3cdaa1530ce15ad35ff3))
+- Update github actions to latest versions
+  ([bdc92de](https://github.com/tvcsantos/tool-reporter-action-template/commit/bdc92dee582ff25ecaae4d9b46c007f45bb42885))
+- Use conventional commits for license updates
+  ([f1a6e0b](https://github.com/tvcsantos/tool-reporter-action-template/commit/f1a6e0bc2710b6c92b7d26519d98383d4155bc06))
+
+### 📦 Chores
+
+- Update cached licenses
+  ([e11250d](https://github.com/tvcsantos/tool-reporter-action-template/commit/e11250df0c228602af866b51af7a63265c88fccb))
+  (licenses)
+
 ## [3.1.0] - 2024-03-02
 
 ### Added
