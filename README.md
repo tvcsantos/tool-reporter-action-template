@@ -25,10 +25,10 @@ Below we illustrate examples of expected outputs depending on the report mode.
 
 > ℹ️ By default when the action runs with `pr-comment` mode in a non
 > pull-request context this mode will be ignored and if no additional mode was
-> provided we will produce a report using `check` mode .
+> provided we will produce a report using `check` mode.
 
 When running in `pr-comment` mode in case of no errors found you will get a
-comment in you pull request that should look as follows
+comment in your pull request that should look as follows
 
 ![pr-comment-ok](docs/images/pr_comment_ok_example.png)
 
