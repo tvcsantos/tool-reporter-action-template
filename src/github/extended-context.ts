@@ -1,5 +1,7 @@
 import * as github from '@actions/github'
-import { Context } from '@actions/github/lib/context'
+
+// @actions/github does not export its Context class
+export type Context = typeof github.context
 
 const prEvents = [
   'pull_request',
@@ -18,7 +20,7 @@ export interface ExtendedContext extends Context {
 }
 
 export function extendContext(context: Context): ExtendedContext {
-  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions,@typescript-eslint/no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const result = <any>context
 
   result.isPullRequest = () => prEvents.includes(context.eventName)

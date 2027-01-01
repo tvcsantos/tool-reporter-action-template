@@ -1,5 +1,5 @@
 import * as core from '@actions/core'
-import { extendedContext } from '../github/extended-context'
+import { extendedContext } from '../github/extended-context.js'
 
 // TODO Add or change inputs as required
 export interface Inputs {
@@ -49,8 +49,8 @@ function getInputShowFilename(): boolean {
 function internalGetInputModes(): ModeOption[] {
   const multilineInput = core.getMultilineInput(Input.MODES)
   return multilineInput
-    .filter(x => !!x)
-    .map(x => {
+    .filter((x) => !!x)
+    .map((x) => {
       if (!Object.values<string>(ModeOption).includes(x)) {
         throw new Error(
           `Invalid ${Input.MODES} option '${x}' on input '${JSON.stringify(

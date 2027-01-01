@@ -1,10 +1,13 @@
-import { KubeconformResult, KubeconformResultEntry } from '../model/kubeconform'
-import { ReportResult } from '../model/report-result'
-import { ReportGenerator } from './report-generator'
-import { ReportProperties } from './report-properties'
-import { noBreak } from '../utils/utils'
-import { TextBuilder } from './text-builder'
-import { ReportLine } from '../model/report-line'
+import {
+  KubeconformResult,
+  KubeconformResultEntry
+} from '../model/kubeconform.js'
+import { ReportResult } from '../model/report-result.js'
+import { ReportGenerator } from './report-generator.js'
+import { ReportProperties } from './report-properties.js'
+import { noBreak } from '../utils/utils.js'
+import { TextBuilder } from './text-builder.js'
+import { ReportLine } from '../model/report-line.js'
 
 // TODO change all constants below with your reporting format and messages
 const HEADER = (showFilename: boolean): string =>
@@ -16,9 +19,7 @@ const SUCCESS_COMMENT =
 const FAIL_COMMENT = '# :x: Kubeconform - Invalid Kubernetes manifests found!'
 
 // TODO change this class with and implementation for your report generator
-export class KubeconformReportGenerator
-  implements ReportGenerator<KubeconformResult>
-{
+export class KubeconformReportGenerator implements ReportGenerator<KubeconformResult> {
   private constructor() {}
 
   private makeReportLine(

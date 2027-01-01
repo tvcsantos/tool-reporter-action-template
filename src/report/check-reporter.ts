@@ -1,6 +1,6 @@
-import { GitHubCheck } from '../github/check'
-import { Reporter } from './reporter'
-import { ReportResult } from '../model/report-result'
+import { GitHubCheck } from '../github/check.js'
+import { Reporter } from './reporter.js'
+import { ReportResult } from '../model/report-result.js'
 
 // TODO change with a FAIL message for your summary
 const FAIL_SUMMARY = 'Kubeconform - Manifests found that are not valid!'

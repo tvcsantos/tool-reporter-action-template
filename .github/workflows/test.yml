@@ -19,26 +19,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Kubeconform reporter test
         uses: ./
         with:
-          file: ./__tests__/${{ matrix.file }}
+          file: ./__fixtures__/${{ matrix.file }}
           show-filename: ${{ matrix.show-filename }}
           modes: ${{ matrix.modes }}
           comment-pr-on-success: ${{ matrix.comment-pr-on-success }}
   test-multi-mode:
     strategy:
       matrix:
-        file: [ kubeconform-result-error.json, kubeconform-result-ok.json ]
+        file: [kubeconform-result-error.json, kubeconform-result-ok.json]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Kubeconform reporter test
         uses: ./
         with:
-          file: ./__tests__/${{ matrix.file }}
+          file: ./__fixtures__/${{ matrix.file }}
           show-filename: false
           modes: |
             pr-comment
@@ -46,15 +46,15 @@ jobs:
   test-fail-on-error:
     strategy:
       matrix:
-        file: [ kubeconform-result-error.json, kubeconform-result-ok.json ]
+        file: [kubeconform-result-error.json, kubeconform-result-ok.json]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Kubeconform reporter test
         uses: ./
         with:
-          file: ./__tests__/${{ matrix.file }}
+          file: ./__fixtures__/${{ matrix.file }}
           show-filename: false
           modes: summary
           fail-on-error: true

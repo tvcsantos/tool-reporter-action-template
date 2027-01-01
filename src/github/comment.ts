@@ -1,5 +1,5 @@
 import { GitHub } from '@actions/github/lib/utils'
-import { Context } from '@actions/github/lib/context'
+import { Context } from './extended-context.js'
 import * as core from '@actions/core'
 
 function getCommentPreface(id: string): string {

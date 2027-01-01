@@ -1,8 +1,7 @@
 import * as core from '@actions/core'
 import { GitHub } from '@actions/github/lib/utils'
-import { Context } from '@actions/github/lib/context'
-import { ExtendedContext } from './extended-context'
-import type { RestEndpointMethodTypes } from '@octokit/plugin-rest-endpoint-methods/dist-types/generated/parameters-and-response-types'
+import { Context, ExtendedContext } from './extended-context.js'
+import type { RestEndpointMethodTypes } from '@octokit/plugin-rest-endpoint-methods'
 
 type Conclusion =
   RestEndpointMethodTypes['checks']['update']['parameters']['conclusion']

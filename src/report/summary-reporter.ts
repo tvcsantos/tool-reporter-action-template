@@ -1,6 +1,6 @@
 import { summary } from '@actions/core'
-import { Reporter } from './reporter'
-import { ReportResult } from '../model/report-result'
+import { Reporter } from './reporter.js'
+import { ReportResult } from '../model/report-result.js'
 
 export class SummaryReporter implements Reporter {
   maxSize = null

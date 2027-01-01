@@ -19,11 +19,11 @@ jobs:
     steps:
       - name: Checkout
         id: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Node.js
         id: setup-node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version-file: .node-version
           cache: npm
@@ -44,21 +44,18 @@ jobs:
         id: npm-ci-test
         run: npm run ci-test
 
-#  test-action:
-#    name: GitHub Actions Test
-#    runs-on: ubuntu-latest
-#
-#    steps:
-#      - name: Checkout
-#        id: checkout
-#        uses: actions/checkout@v4
-#
-#      - name: Test Local Action
-#        id: test-action
-#        uses: ./
-#        with:
-#          milliseconds: 2000
-#
-#      - name: Print Output
-#        id: output
-#        run: echo "${{ steps.test-action.outputs.time }}"
+  test-action:
+    name: GitHub Actions Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        id: checkout
+        uses: actions/checkout@v6
+
+      - name: Test Local Action
+        id: test-action
+        uses: ./
+        with:
+          file: ./__fixtures__/kubeconform-result-ok.json
+          modes: summary

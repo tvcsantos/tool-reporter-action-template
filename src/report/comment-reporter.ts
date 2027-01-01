@@ -1,6 +1,6 @@
-import { Reporter } from './reporter'
-import { GitHubPRCommenter } from '../github/comment'
-import { ReportResult } from '../model/report-result'
+import { Reporter } from './reporter.js'
+import { GitHubPRCommenter } from '../github/comment.js'
+import { ReportResult } from '../model/report-result.js'
 
 export class CommentReporter implements Reporter {
   maxSize = null

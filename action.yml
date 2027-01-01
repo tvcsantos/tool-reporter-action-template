@@ -2,6 +2,7 @@
 name: 'Kubeconform reporter'
 # TODO Change the description for your reporter
 description: 'Make a report for Kubeconform results'
+author: 'tvcsantos'
 
 branding:
   icon: 'settings'
@@ -38,5 +39,5 @@ inputs:
     default: 'true'
   # TODO Add extra inputs if required
 runs:
-  using: node20
+  using: node24
   main: dist/index.js
